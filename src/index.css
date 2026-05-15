@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Jost", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  --color-gold-400: #e8c46a;
+  --color-gold-500: #d4a437;
+  --color-gold-600: #c8942a;
+  --color-dark-400: #1f2937;
+  --color-dark-500: #101827;
+  --color-dark-600: #0a1020;
+  --color-cream-50: #fffdf7;
+  --color-cream-100: #f9f3e8;
+}
+
+@layer utilities {
+  .gold-text {
+    -webkit-text-fill-color: transparent;
+    background: linear-gradient(135deg, var(--color-gold-600), var(--color-gold-500) 40%, var(--color-gold-400), var(--color-gold-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .gold-glow {
+    box-shadow: 0 0 20px rgba(212, 164, 55, 0.35), 0 0 60px rgba(212, 164, 55, 0.15);
+  }
+  .gold-border-glow {
+    box-shadow: 0 0 0 1px rgba(212, 164, 55, 0.5), 0 4px 20px rgba(212, 164, 55, 0.2);
+  }
+  .section-divider::before {
+    content: "";
+    background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
+    width: 60px;
+    height: 2px;
+    margin: 0 auto 1rem;
+    display: block;
+  }
+  .ornament::before, .ornament::after {
+    content: "—";
+    color: var(--color-gold-500);
+    margin: 0 0.5rem;
+  }
+}
+
+body {
+  background-color: var(--color-cream-50);
+  color: var(--color-dark-500);
+}
